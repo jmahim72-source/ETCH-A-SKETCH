@@ -1,44 +1,52 @@
-const title=document.createElement("div");
+const title = document.createElement("div");
 title.classList.add("title");
-title.textContent="ETCH-A-SKETCH";
+title.textContent = "ETCH-A-SKETCH";
 document.body.append(title);
+
+
 //--------------------------------------------------------------
 
 
-const wrapper=document.createElement("div");
+let sizeOfGrid = 16;
+const button = document.createElement("button");
+button.textContent = "RESET GRID";
+document.body.append(button);
+button.addEventListener("click", () => {
+  size = parseInt(prompt("enter the size  of grid: "));
+
+
+  createGrid(size);
+});
+
+const wrapper = document.createElement("div");
 wrapper.classList.add("wrapper");
 document.body.append(wrapper);
-const fragment1=document.createDocumentFragment();
+const fragment1 = document.createDocumentFragment();
 
-for(let i=0;i<=16;i++){
-//--------------------------------------------------------------
-const wrappe=document.createElement("div");
-wrappe.id='wrapper';
-wrapper.appendChild(wrappe);
-const fragment=document.createDocumentFragment();
 
-for(let i=0;i<=16;i++){
-    let newBox=document.createElement("div")
-    newBox.classList.add("squares")
+function createGrid(size) {
+    
+    wrapper.replaceChildren();
+  for (let i = 1; i <= size; i++) {
+    //--------------------------------------------------------------
+    const wrappe = document.createElement("div");
+    wrappe.id = "wrapper";
+    wrapper.appendChild(wrappe);
+    const fragment = document.createDocumentFragment();
 
-    fragment.appendChild(newBox);
+    for (let j = 1; j <= size; j++) {
+      let newBox = document.createElement("div");
+      newBox.classList.add("squares");
+      newBox.addEventListener("mouseenter", () => {
+        newBox.style.backgroundColor = "black";
+      });
+
+      fragment.appendChild(newBox);
+    }
+    wrappe.appendChild(fragment);
+
+    //------------------------------------------------------------------
+  }
+
+  wrapper.appendChild(fragment1);
 }
-wrappe.appendChild(fragment);
-
-//------------------------------------------------------------------
-}
-
-wrapper.appendChild(fragment1);
-
-
-const squares=document.querySelectorAll(".squares");
-
-
-
-    squares.forEach((square)=>{
-        square.addEventListener('mouseenter',()=>{
-            square.style.backgroundColor="black";
-        })
-    })
-
-console.log(squares);
