@@ -1,3 +1,4 @@
+
 const title = document.createElement("div");
 title.classList.add("title");
 title.textContent = "ETCH-A-SKETCH";
@@ -23,6 +24,16 @@ wrapper.classList.add("wrapper");
 document.body.append(wrapper);
 const fragment1 = document.createDocumentFragment();
 
+function getRandomColor() {
+  const letters = '0123456789ABCDEF';
+  let color = '#';
+  for (let i = 0; i < 6; i++) {
+    color += letters[Math.floor(Math.random() * 16)];
+  }
+  return color;
+}
+
+
 
 function createGrid(size) {
     
@@ -38,7 +49,9 @@ function createGrid(size) {
       let newBox = document.createElement("div");
       newBox.classList.add("squares");
       newBox.addEventListener("mouseenter", () => {
-        newBox.style.backgroundColor = "black";
+        newBox.style.backgroundColor = getRandomColor();
+        let currentOpacit=parseFloat(newBox.style.opacity) || 0;
+        if(currentOpacit<1) newBox.style.opacity=(currentOpacit+0.1).toString();
       });
 
       fragment.appendChild(newBox);
